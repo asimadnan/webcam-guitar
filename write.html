@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Only this page and the models may be contacted. This also stops the hand
+         tracking library from sending its usage statistics to Google. -->
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://storage.googleapis.com/mediapipe-models/ https://huggingface.co https://*.hf.co" />
+    <title>Air writing</title>
+    <meta name="description" content="Write in the air with your finger and watch it turn into text." />
+    <meta property="og:title" content="Air writing" />
+    <meta property="og:description" content="Write in the air with your finger and watch it turn into text." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314161F'/><path d='M6 20c3-12 7-12 6-3s4 6 6 0 4-6 3 0 3 4 5 0' fill='none' stroke='%23FAC775' stroke-width='2.4' stroke-linecap='round'/></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/write/write.css" />
+  </head>
+  <body>
+    <video id="video" playsinline muted></video>
+    <canvas id="stage" role="img" aria-label="Your camera with your hand and the words you write"></canvas>
+
+    <main id="intro">
+      <h1>Air writing</h1>
+      <p>Write in the air and watch it turn into text.</p>
+      <ol>
+        <li><strong>Pinch</strong> your thumb and finger, as if holding a pen, and write.</li>
+        <li><strong>Let go</strong> to lift the pen between letters.</li>
+        <li><strong>Pause</strong> to finish the word, then write the next one.</li>
+      </ol>
+      <button id="start">Turn on camera</button>
+      <p id="error" role="alert"></p>
+      <p class="small">Your video and writing stay on this device. The first visit downloads about 85 MB so it can read by itself.</p>
+      <p class="small"><a href="/">Play the air guitar</a></p>
+    </main>
+
+    <div id="controls">
+      <div class="buttons">
+        <button id="undo">Undo</button>
+        <button id="copy">Copy text</button>
+        <button id="clear">Clear all</button>
+      </div>
+      <div id="paper">
+        <p id="text" aria-live="polite"><span id="words"></span> <span id="guess"></span></p>
+        <p id="tip"></p>
+      </div>
+    </div>
+    <script type="module" src="/src/write/main.js"></script>
+  </body>
+</html>

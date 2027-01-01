@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Only this page and the hand tracking model may be contacted. This also stops
+         the tracking library from sending its usage statistics to Google. -->
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://storage.googleapis.com/mediapipe-models/" />
+    <title>Air guitar</title>
+    <meta name="description" content="Stretch guitar strings between your fingertips and pluck them in the air. All you need is a webcam." />
+    <meta property="og:title" content="Air guitar" />
+    <meta property="og:description" content="Stretch guitar strings between your fingertips and pluck them in the air. All you need is a webcam." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314161F'/><path d='M5 10h22M5 16h22M5 22h22' stroke='%23FAC775' stroke-width='2'/></svg>" />
+  </head>
+  <body>
+    <video id="video" playsinline muted></video>
+    <canvas id="stage" role="img" aria-label="Your camera with tracked hands and guitar strings"></canvas>
+
+    <main id="intro">
+      <h1>Air guitar</h1>
+      <p>Stretch strings between your fingertips, then pluck them in the air.</p>
+      <ol>
+        <li><strong>Touch</strong> a fingertip on one hand to a fingertip on the other.</li>
+        <li><strong>Pull</strong> your hands apart and hold still. The string stays there.</li>
+        <li><strong>Pluck</strong> it with any finger. Add up to six and strum.</li>
+        <li><strong>All five</strong> fingertips at once make a whole set. Twist your hands to twist it.</li>
+        <li><strong>Clap</strong> to clear every string. Undo brings them back.</li>
+      </ol>
+      <button id="start">Turn on camera</button>
+      <p id="error" role="alert"></p>
+      <p class="small">Your video stays on this device. It is never recorded or uploaded.</p>
+      <p class="small"><a href="/write.html">Try air writing</a></p>
+    </main>
+
+    <div id="controls">
+      <ol id="slots" aria-label="Strings, lowest first"></ol>
+      <div class="buttons">
+        <button id="undo">Undo</button>
+        <button id="clear">Clear all</button>
+      </div>
+      <p id="hint" aria-live="polite"></p>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
