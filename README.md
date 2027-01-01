@@ -1,5 +1,7 @@
 # Air guitar and air writing
 
+**Try it: https://webcam-guitar.vercel.app** (a computer with a webcam works best)
+
 Two things to do with your hands in front of a webcam:
 
 - **Air guitar** (`/`): stretch strings between your fingertips, then pluck them. Touch all five fingertips for a whole
